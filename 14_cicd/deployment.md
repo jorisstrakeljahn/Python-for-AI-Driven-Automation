@@ -630,7 +630,9 @@ Things break. The mark of a production-ready setup is not "never breaking" but
 "recovering in seconds." Because CI tags every image with the commit hash
 (`…-backend:${{ github.sha }}`), rolling back is just deploying an older tag.
 
-Suppose commit `9f2c1a` is bad and the previous good commit was `1b7d4e`. On the
+Suppose commit `9f2c1a` is bad and the previous good commit was `1b7d4e`. (Both
+are shortened here. CI tags with the full 40-character hash, so copy the whole
+hash from `git log` or the Actions run; a short hash matches no tag.) On the
 server (or by editing the compose file to pin tags):
 
 ```bash
@@ -809,7 +811,7 @@ not help?
 <details>
 <summary>Answer</summary>
 
-Deploy the previous commit-hash image tag, e.g. set
+Deploy the previous commit-hash image tag (the full hash, shortened here), e.g. set
 `image: ghcr.io/chrisw09/example-app-backend:1b7d4e` (or `export TAG=1b7d4e`),
 then `docker compose pull && docker compose up -d`. The old image is still in
 GHCR, so no rebuild is needed — only a pull. Re-pulling `:latest` does not help

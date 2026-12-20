@@ -311,11 +311,11 @@ snippet pinning images to an immutable SHA tag.
 
 `:latest` is a moving pointer — two `docker compose pull` runs can fetch different
 bits, so you can't reproduce or cleanly roll back a deploy. Pin to the commit SHA
-tag CI already pushes:
+tag CI already pushes (the full 40-character hash, a short one matches no tag):
 
 ```yaml
   backend:
-    image: ghcr.io/chrisw09/example-app-backend:9f3c1ab
+    image: ghcr.io/chrisw09/example-app-backend:<full-commit-sha>
 ```
 
 Roll back by changing the tag to a previous SHA and re-running `docker compose up
