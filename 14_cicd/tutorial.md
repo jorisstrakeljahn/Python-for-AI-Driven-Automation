@@ -239,14 +239,14 @@ Expected output (the server starts and stays running in this terminal):
 ```
 INFO:     Started server process [1]
 INFO:     Waiting for application startup.
-[startup] DB init skipped: connection failed: ... (no DATABASE_URL set)
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
 ```
 
-The `DB init skipped` line is **expected and correct** — we haven't given the
-backend a database yet, and the code is written to degrade gracefully (see
-`app/main.py` §5.2). The API still serves `/health` and `/message`.
+No database line appears, and that is **expected and correct** — we haven't
+given the backend a database yet, so it skips the DB setup and degrades
+gracefully (see [`app/main.py`](example-app/backend/app/main.py)). The API still
+serves `/api/health` and `/api/message`.
 
 ### 1.4 Talk to the API
 

@@ -369,9 +369,10 @@ docker run -d --name backend -p 8000:8000 \
   it, the container runs in the **foreground** and ties up your shell (handy
   when you want to watch logs live, painful when you want to keep working).
 - `--name backend` — give the container a stable, human-friendly name. Without
-  it Docker invents a random one like `eloquent_turing`. The name is also a DNS
-  name on the network, so naming it `backend` is what lets neighbors reach it as
-  `backend`.
+  it Docker invents a random one like `eloquent_turing`. On a user-defined
+  network (`--network appnet`, or any Compose network) the name is also a DNS
+  name, so naming it `backend` is what lets neighbors reach it as `backend`. The
+  default network used here without `--network` has no such DNS.
 - `-p 8000:8000` — **publish a port**: map `HOST:CONTAINER`. The left number is
   the port on your machine; the right is the port inside the container. After
   this, `http://localhost:8000` on your host reaches the app. `-p 9000:8000`

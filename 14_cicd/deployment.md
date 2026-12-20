@@ -752,7 +752,7 @@ stay identical?
 <details>
 <summary>Answer</summary>
 
-Remove the four `build: ./backend`, `build: ./frontend`, `build: ./nginx` lines
+Remove the three `build: ./backend`, `build: ./frontend`, `build: ./nginx` lines
 (the `db` service has no `build:`). Keep everything else **identical**: all four
 service names, the `image:` tags, `ports: "80:80"`, the `DATABASE_URL`, the
 Postgres healthcheck, `depends_on`, `restart: unless-stopped`, the `appnet`

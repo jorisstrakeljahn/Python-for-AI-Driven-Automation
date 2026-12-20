@@ -35,7 +35,7 @@ docker run -d --name frontend --network appnet example-app-frontend
 docker run -d --name nginx --network appnet -p 80:80 example-app-nginx
 ```
 
-Five commands, in order, with flags you have to remember exactly — and you have
+Six commands, in order, with flags you have to remember exactly — and you have
 to *tear it all down* in reverse by hand too. **Docker Compose** lets you
 describe that entire setup declaratively in one YAML file (`docker-compose.yml`)
 and manage it with a handful of commands. You say *what* you want; Compose
@@ -152,7 +152,7 @@ New keys, explained:
 - `depends_on:` — declare start-order dependencies. `backend` depends on `db`.
 - `condition: service_healthy` — and crucially, don't just wait for `db` to
   *start*, wait for it to report **healthy** (per its `healthcheck`). Without
-  this condition, `depends_on` only waits for the container to be *created*, not
+  this condition, `depends_on` only waits for the container to be *started*, not
   for Postgres to actually be ready to accept connections — a classic race.
 - `db.healthcheck:` — how Compose decides the database is healthy:
   - `test: ["CMD-SHELL", "pg_isready -U app"]` — run `pg_isready` (Postgres's
@@ -495,7 +495,7 @@ Reserve `down -v` for throwaway dev environments.
 </details>
 
 **Exercise 3.** The backend logs show
-`could not translate host name "localhost" to address`. The `DATABASE_URL` reads
+`Connection refused` on port 5432. The `DATABASE_URL` reads
 `postgresql://app:app@localhost:5432/app`. What's wrong and what's the fix?
 
 <details>
