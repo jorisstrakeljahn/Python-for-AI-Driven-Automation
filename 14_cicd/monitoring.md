@@ -278,7 +278,7 @@ stack. They join the same `appnet` network so Prometheus can scrape the
   grafana:
     image: grafana/grafana:latest
     ports:
-      - "3000:3000"            # Grafana UI; restrict via firewall in prod
+      - "127.0.0.1:3000:3000"  # Grafana UI; only on the server, see below
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
     volumes:
@@ -301,9 +301,10 @@ Line notes:
   Prometheus expects its config.
 - `prom_data` and `grafana_data` are named **volumes** — the *pantry/fridge* —
   so your stored metrics and dashboards survive container restarts.
-- Grafana publishes port `3000`. In production, restrict who can reach it (do
-  **not** open 3000 in `ufw`; use an SSH tunnel or put it behind authenticated
-  Nginx).
+- Grafana publishes port `3000` on `127.0.0.1` only. A plain `"3000:3000"` would
+  be public even if `ufw` does not allow 3000, because Docker's port rules bypass
+  `ufw` ([Docker docs](https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw)).
+  Reach it through an SSH tunnel or put it behind authenticated Nginx.
 - `GF_SECURITY_ADMIN_PASSWORD` sets the admin password from a secret rather than
   the insecure default `admin`.
 
@@ -346,10 +347,11 @@ Line by line:
 
 ### 5.4 Seeing it in Grafana
 
-Open Grafana at `http://203.0.113.10:3000` (or via an SSH tunnel), log in, add
-Prometheus as a **data source** (URL `http://prometheus:9090`, again by service
-name), and build a dashboard. You can import community dashboards by ID for
-FastAPI, node_exporter, and cAdvisor to get useful graphs in minutes.
+Open an SSH tunnel (`ssh -L 3000:127.0.0.1:3000 deploy@203.0.113.10`), then open
+Grafana at `http://localhost:3000`, log in, add Prometheus as a **data source**
+(URL `http://prometheus:9090`, again by service name), and build a dashboard.
+You can import community dashboards by ID for FastAPI, node_exporter, and
+cAdvisor to get useful graphs in minutes.
 
 ---
 

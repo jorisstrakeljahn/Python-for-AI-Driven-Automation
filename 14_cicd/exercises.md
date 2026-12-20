@@ -666,7 +666,7 @@ exposing `/metrics`), then add to Compose:
     networks: [appnet]
   grafana:
     image: grafana/grafana
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]
     networks: [appnet]
 ```
 
