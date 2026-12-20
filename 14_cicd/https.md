@@ -69,10 +69,11 @@ TLS is built on **asymmetric (public-key) cryptography**, which uses a matched
 - A **public key** the server can share freely (it's embedded in the certificate).
 
 Their magic property: data encrypted with one key can only be decrypted with the
-other. So a browser can encrypt a secret with the server's **public** key, and
-**only** the holder of the matching **private** key (the real server) can decrypt
-it. This is how both sides establish a shared secret without ever transmitting it
-in the clear.
+other. So the real server can prove who it is: it **signs** the handshake with its
+**private** key, and the browser checks that signature with the **public** key
+from the certificate. The shared secret itself comes from an ephemeral
+Diffie-Hellman exchange, so it is never transmitted in the clear. (TLS 1.3
+removed the older way of encrypting a secret with the server's key.)
 
 ### The chain of trust
 
@@ -111,7 +112,7 @@ sequenceDiagram
     C->>S: ClientHello (TLS versions, cipher list)
     S->>C: ServerHello (chosen cipher) + certificate chain
     Note over C: Verify chain to a trusted root,<br/>check name = example.com, check expiry
-    C->>S: Key exchange (using server's public key)
+    C->>S: Key exchange (ephemeral Diffie-Hellman, signed by the server)
     Note over C,S: Both derive the same shared session key
     C->>S: Finished (encrypted)
     S->>C: Finished (encrypted)
