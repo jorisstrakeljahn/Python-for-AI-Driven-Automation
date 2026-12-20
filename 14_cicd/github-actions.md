@@ -252,6 +252,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
+      - name: Lowercase IMAGE_PREFIX
+        run: echo "IMAGE_PREFIX=${IMAGE_PREFIX,,}" >> "$GITHUB_ENV"
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
@@ -326,7 +328,7 @@ env:
 `env:` at the top level defines **environment variables visible to every job and step**. Defining them once here avoids repeating long strings and keeps the file DRY (Don't Repeat Yourself).
 
 - `REGISTRY` — the registry hostname, `ghcr.io`.
-- `IMAGE_PREFIX` — the common stem of every image name. `${{ github.repository_owner }}` is a built-in **context expression**: GitHub substitutes the repo owner at runtime. For owner `ChrisW09` this resolves to `ghcr.io/chrisw09/example-app` (GHCR lowercases owners). The three images then become `…-backend`, `…-frontend`, `…-nginx`, exactly matching the names in [docker-compose.yml](example-app/docker-compose.yml).
+- `IMAGE_PREFIX` — the common stem of every image name. `${{ github.repository_owner }}` is a built-in **context expression**: GitHub substitutes the repo owner at runtime. For owner `ChrisW09` this resolves to `ghcr.io/ChrisW09/example-app`, capitals included, which GHCR rejects, so the `build-and-push` job lowercases it in a step of its own (§5.3). The three images then become `…-backend`, `…-frontend`, `…-nginx`, exactly matching the names in [docker-compose.yml](example-app/docker-compose.yml).
 - `APP_DIR` — the path from the repo root to the app. This is the variable that lets the workflow live at the repo root while still finding the app inside the module. The `${{ env.APP_DIR }}` syntax reads it back later.
 
 > 💡 **What is `${{ … }}`?** That double-brace syntax is **expression interpolation**. GitHub evaluates whatever is inside before the command runs, substituting values from *contexts* like `github` (info about the event/repo), `env` (your variables), `secrets` (encrypted secrets), and `job`/`steps` (results). It is GitHub Actions' templating language.
@@ -385,6 +387,12 @@ Three critical lines:
       - uses: docker/setup-buildx-action@v3
 ```
 Check out the code again (remember: a *new, clean* VM, so we must re-clone). `setup-buildx-action` installs **Buildx**, Docker's modern, faster image builder, which `build-push-action` relies on.
+
+```yaml
+      - name: Lowercase IMAGE_PREFIX
+        run: echo "IMAGE_PREFIX=${IMAGE_PREFIX,,}" >> "$GITHUB_ENV"
+```
+Image names must be lowercase, but `github.repository_owner` keeps the capitals of `ChrisW09`, and GitHub expressions have no function to lowercase it. So this `run:` step does it in Bash (`${IMAGE_PREFIX,,}` is the lowercased value) and writes the result to `$GITHUB_ENV`, the file GitHub reads environment variables from for every later step of the job. From here on, `${{ env.IMAGE_PREFIX }}` is `ghcr.io/chrisw09/example-app`.
 
 ```yaml
       - name: Log in to GHCR

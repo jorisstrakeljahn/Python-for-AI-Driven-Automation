@@ -230,7 +230,7 @@ Registries gate access at the image level:
 
 > ⚠️ **Common mistake — Relying on `:latest` in production.** Two servers pulling `:latest` at different moments may run different code. Worse, `docker compose pull` will only fetch a new `:latest` if it changed — and Docker may keep a stale cached one. Pin to immutable tags (SHA or version) when you need certainty, and keep the SHA tag around for rollbacks.
 
-> ⚠️ **Common mistake — Uppercase owner on GHCR.** `ghcr.io/ChrisW09/…` is rejected. GHCR demands a **lowercase** owner: `ghcr.io/chrisw09/…`. The workflow's `${{ github.repository_owner }}` already lowercases this for you; doing it by hand is where people slip.
+> ⚠️ **Common mistake — Uppercase owner on GHCR.** `ghcr.io/ChrisW09/…` is rejected. GHCR demands a **lowercase** owner: `ghcr.io/chrisw09/…`. The workflow's `${{ github.repository_owner }}` keeps the capitals, so the workflow lowercases `IMAGE_PREFIX` in a step of its own; doing it by hand is where people slip.
 
 > ⚠️ **Common mistake — Pushing to the wrong registry.** Forget the hostname and `docker push myimage:latest` targets **Docker Hub by default** — possibly publishing something you meant to keep private on GHCR. Always include the full `registry/owner/name:tag`.
 
