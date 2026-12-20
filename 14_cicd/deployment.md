@@ -71,7 +71,7 @@ to Git, exactly as you already do in normal development.
 When you run `git push`, your local commits travel to the shared repository on
 GitHub. This is the **trigger**: GitHub watches the repository, and a push to
 the `main` branch is the event that starts the assembly line. (Look again at the
-top of the workflow in §5.13: `on: push: branches: [main]`.)
+top of the workflow in [github-actions.md](github-actions.md) §5.1: `on: push: branches: [main]`.)
 
 > 💡 **Intuition:** Pushing to `main` is like placing a finished order on the
 > conveyor belt of the **automated factory**. From here on, no human touches it.
@@ -525,7 +525,7 @@ sequenceDiagram
 ## 7. Automating the deploy: how the GitHub Actions `deploy` job works
 
 Now we automate everything in §6 so a `git push` does it for us. Recall the
-`deploy` job from the workflow (§5.13):
+`deploy` job from the workflow ([github-actions.md](github-actions.md) §5.4):
 
 ```yaml
   deploy:

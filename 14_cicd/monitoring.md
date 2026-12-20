@@ -158,7 +158,7 @@ Before reaching for fancy tools, note that the app already monitors itself with
 **health checks** — a command Docker runs periodically to ask a container "are
 you alive?"
 
-Recall the backend's `HEALTHCHECK` from the [Dockerfile](docker.md) (§5.6):
+Recall the backend's `HEALTHCHECK` from the [Dockerfile](docker.md):
 
 ```dockerfile
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
@@ -171,8 +171,7 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
 - After **3** consecutive failures (`--retries`), the container is marked
   `unhealthy`.
 
-And the database's healthcheck from the [compose file](example-app/docker-compose.yml)
-(§5.12):
+And the database's healthcheck from the [compose file](example-app/docker-compose.yml):
 
 ```yaml
     healthcheck:

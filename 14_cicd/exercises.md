@@ -85,7 +85,7 @@ COPYs would bust the cache on every code edit.
 ### 1.3 🔴 Shrink and harden the image
 
 **Deliverable:** a short report comparing image size and listing two security
-improvements already present in the canonical Dockerfile (§5.6), plus one you'd
+improvements already present in the canonical Dockerfile ([docker.md](docker.md) §10), plus one you'd
 add.
 
 Inspect the built image's size and layers, identify the non-root user and
@@ -103,8 +103,8 @@ Already present: (1) `python:3.12-slim` base keeps size down; (2) `USER appuser`
 runs as non-root; (3) `--no-cache-dir` on pip avoids a cache layer; (4) a
 `HEALTHCHECK`. One more step: a **multi-stage build** that installs into a venv in
 a builder stage and copies only the venv into a slim runtime stage, or pinning to
-a digest (`python:3.12-slim@sha256:...`) for reproducibility. The `.dockerignore`
-(§5.7) also keeps `tests/`, `.venv/`, and caches out of the build context.
+a digest (`python:3.12-slim@sha256:...`) for reproducibility. The [`.dockerignore`](example-app/backend/.dockerignore)
+also keeps `tests/`, `.venv/`, and caches out of the build context.
 </details>
 
 **Next / Related:** [docker.md](docker.md) · [tutorial.md](tutorial.md) Phase 1.
@@ -178,7 +178,7 @@ curl http://localhost:8000/api/health   # {"status":"ok"}
 ```
 
 Compose auto-merges `docker-compose.override.yml` on top of the base file. This
-keeps the production template (§5.12) clean — in production the backend stays
+keeps the production template ([docker-compose.yml](example-app/docker-compose.yml)) clean — in production the backend stays
 unpublished behind Nginx. Don't commit the override into the deploy bundle.
 </details>
 
@@ -622,9 +622,9 @@ docker inspect --format '{{.State.Health.Status}}' example-app-backend-1
 docker compose logs --tail=50 backend
 ```
 
-The backend's `(healthy)` comes from the `HEALTHCHECK` in its Dockerfile (§5.6),
+The backend's `(healthy)` comes from the `HEALTHCHECK` in its Dockerfile ([docker.md](docker.md) §10),
 which polls `/api/health`; the db's comes from the `pg_isready` healthcheck in the
-Compose file (§5.12).
+[Compose file](example-app/docker-compose.yml).
 </details>
 
 ### 9.2 🟡 Add a uptime probe against /api/health

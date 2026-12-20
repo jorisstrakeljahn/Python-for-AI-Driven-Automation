@@ -224,7 +224,7 @@ When it succeeds, Certbot:
 
 ### The resulting Nginx TLS config
 
-This is the §5.10 [`default.conf`](example-app/nginx/default.conf) extended for
+This is the [`default.conf`](example-app/nginx/default.conf) extended for
 TLS. The `upstream` blocks are unchanged; the single `server` block becomes two —
 one redirecting HTTP, one serving HTTPS:
 

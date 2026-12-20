@@ -70,7 +70,7 @@ docker build -t test-backend ./backend --progress=plain --no-cache
 - `--no-cache` rules out a stale cached layer hiding the problem.
 
 Read the **last** failing step. For `COPY` errors, check the path is relative to
-the context directory (`./backend`), and that `.dockerignore` (§5.7) is not
+the context directory (`./backend`), and that [`.dockerignore`](example-app/backend/.dockerignore) is not
 excluding it — note our `.dockerignore` excludes `tests/`, which is correct
 because tests are not needed in the runtime image.
 
@@ -191,7 +191,7 @@ flowchart TD
 **Fix.**
 - If `backend` is down → fix it (Issue 2) and `docker compose up -d`.
 - If the upstream name/port is wrong → the config must say `server backend:8000;`
-  and `server frontend:80;` exactly (service names on `appnet`), as in §5.10.
+  and `server frontend:80;` exactly (service names on `appnet`), as in [`default.conf`](example-app/nginx/default.conf).
 - If the `wget` from inside nginx works but the browser still 502s → the running
   nginx config is stale; `docker compose restart nginx`.
 
@@ -300,7 +300,7 @@ GitHub Actions failures fall into four sub-categories. Open the failed run in th
 - *Symptom:* `denied: permission_denied` or `unauthorized` when pushing.
 - *Diagnosis:* Confirm the job has `permissions: packages: write` and logs in
   with `username: ${{ github.actor }}` / `password: ${{ secrets.GITHUB_TOKEN }}`
-  (see §5.13). Confirm the image name owner is lowercase (`chrisw09`).
+  (see [github-actions.md](github-actions.md) §5.3). Confirm the image name owner is lowercase (`chrisw09`).
 - *Fix:* Add the `permissions:` block; ensure the package's visibility/access
   settings allow the repo to push.
 
@@ -313,7 +313,7 @@ GitHub Actions failures fall into four sub-categories. Open the failed run in th
   denied (publickey)` means the key does not match `authorized_keys`.
 - *Fix:* Re-paste the full private key (BEGIN/END lines included), confirm its
   public half is in `/home/deploy/.ssh/authorized_keys`, and confirm port 22 is
-  open. **Remember the repo-root caveat** (§5.13): the workflow only runs if it
+  open. **Remember the repo-root caveat** ([deployment.md](deployment.md) §7.2): the workflow only runs if it
   lives at the repository-root `.github/workflows/`, not inside `example-app/`.
 
 > ⚠️ **Common mistake:** Putting the *public* key in `SERVER_SSH_KEY`, or using a
@@ -346,7 +346,7 @@ The correct URL for our app is exactly
 `postgresql://app:app@db:5432/app` — host `db` (the service name), port `5432`,
 user/password/dbname all `app`.
 
-**Fix.** Make `DATABASE_URL` match §5.12 / §6 exactly. The host must be the
+**Fix.** Make `DATABASE_URL` match [docker-compose.yml](example-app/docker-compose.yml) exactly. The host must be the
 service name `db`, **not** `localhost` (inside the backend container, `localhost`
 is the backend itself). Ensure both services are on `appnet`. If the db is just
 slow to start, the `depends_on: condition: service_healthy` guard already handles
@@ -449,7 +449,7 @@ different host/port (the cause)?
   (`fetch("/api/message")`, exactly as our [index.html](example-app/frontend/index.html)
   does), so CORS never applies.
 - If you genuinely need cross-origin access, the backend already enables a
-  permissive CORS middleware (§5.2 sets `allow_origins=["*"]`); for production you
+  permissive CORS middleware ([`app/main.py`](example-app/backend/app/main.py) sets `allow_origins=["*"]`); for production you
   should restrict that to your real domain rather than `*`.
 
 > ✅ **Best practice:** Same-origin via the reverse proxy is the cleanest design —

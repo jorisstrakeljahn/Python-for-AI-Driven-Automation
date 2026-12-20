@@ -303,7 +303,7 @@ flowchart TD
 
 ### 2.1 The Compose file
 
-This is the canonical `docker-compose.yml` (§5.12). It is used **both** for local
+This is the canonical [`docker-compose.yml`](example-app/docker-compose.yml). It is used **both** for local
 development and as the production template. Full teaching breakdown lives in
 [docker-compose.md](docker-compose.md).
 
@@ -493,7 +493,7 @@ curl http://localhost/api/visits
 ### 3.2 Look at the rows directly in Postgres
 
 Use `docker compose exec` to open a `psql` shell *inside* the running `db`
-container. The db credentials are `app` / `app` / database `app` (§6).
+container. The db credentials are `app` / `app` / database `app` (see [docker-compose.yml](example-app/docker-compose.yml)).
 
 ```bash
 docker compose exec db psql -U app -d app -c "SELECT count(*) FROM visits;"
@@ -591,7 +591,7 @@ flowchart LR
 
 ### 4.1 The workflow file
 
-This is the canonical `ci-cd.yml` (§5.13). Full teaching breakdown is in
+This is the canonical [`ci-cd.yml`](example-app/.github/workflows/ci-cd.yml). Full teaching breakdown is in
 [github-actions.md](github-actions.md).
 
 ```yaml
@@ -780,7 +780,7 @@ sudo usermod -aG docker $USER      # log out/in so this takes effect
 docker compose version             # confirm v2 is present
 ```
 
-Create the deploy directory (canonical path **`/opt/example-app`**, §6) and put
+Create the deploy directory (canonical path **`/opt/example-app`**, [deployment.md](deployment.md) §4.7) and put
 the Compose file there:
 
 ```bash
