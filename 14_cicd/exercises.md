@@ -493,9 +493,12 @@ Nginx redirect from port 80 to 443.
 <summary>Answer key</summary>
 
 ```bash
-sudo certbot certonly --standalone -d example.com -d www.example.com
+sudo certbot certonly --standalone -d example.com -d www.example.com \
+  --pre-hook "docker compose -f /opt/example-app/docker-compose.yml stop nginx" \
+  --post-hook "docker compose -f /opt/example-app/docker-compose.yml start nginx"
 ```
 
+The hooks free port 80 for the challenge, because the `nginx` container holds it.
 Then in Nginx, redirect HTTP to HTTPS:
 
 ```nginx
@@ -524,9 +527,11 @@ systemctl list-timers | grep certbot   # the certbot.timer runs renew twice dail
 ```
 
 Certbot installs a systemd timer (or cron job) that runs `certbot renew`; it only
-renews certs within 30 days of expiry. A **deploy hook** should reload Nginx after
-renewal: `--deploy-hook "docker compose -f /opt/example-app/docker-compose.yml exec nginx nginx -s reload"`
-(or restart the nginx service) so the new cert is picked up.
+renews certs within 30 days of expiry. Nginx must then load the new cert. With
+the hooks from 7.2 the post-hook does that: it starts the stopped `nginx`
+container again after every renewal. A **deploy hook** with
+`docker compose exec nginx nginx -s reload` would fail here, because it runs
+while nginx is still stopped.
 </details>
 
 **Next / Related:** [https.md](https.md) · [dns.md](dns.md) ·

@@ -190,6 +190,9 @@ by the proxy (see [reverse-proxies.md](reverse-proxies.md)).
 
 **Certbot** is the official Let's Encrypt client. Run on the Ubuntu host where
 Nginx lives, it can obtain a certificate **and** edit the Nginx config for you.
+That needs Nginx installed on the host itself. In this module's stack Nginx runs
+in a container, so [the tutorial](tutorial.md) uses
+`certbot certonly --standalone` and mounts the certificates into it instead.
 
 ### Install and run
 

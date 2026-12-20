@@ -254,7 +254,8 @@ answer. You want `example.com` to return `203.0.113.10`.
 sudo ufw status                          # are 80 and 443 allowed?
 dig +short example.com                   # does the domain point here? (Issue 5)
 curl -vI https://example.com 2>&1 | head -n 30   # see the TLS handshake + cert
-sudo nginx -t                            # is the nginx config valid?
+cd /opt/example-app                      # Compose commands run from the deploy folder
+docker compose exec nginx nginx -t       # is the nginx config valid?
 ```
 
 - `curl -v` shows the full TLS handshake, including the certificate's issuer and
@@ -266,9 +267,9 @@ sudo nginx -t                            # is the nginx config valid?
   challenge needs port 80 reachable.
 - Ensure DNS resolves to `203.0.113.10` *first* (Issue 5) — issuance fails
   otherwise.
-- (Re)issue and reload: run your `certbot` flow, then `sudo nginx -t &&
-  sudo systemctl reload nginx`. Let's Encrypt certs last 90 days; ensure
-  auto-renewal is enabled. Full setup is in [https.md](https.md).
+- (Re)issue and reload: run your `certbot` flow, then in `/opt/example-app`
+  `docker compose exec nginx nginx -t && docker compose exec nginx nginx -s reload`.
+  Let's Encrypt certs last 90 days; ensure auto-renewal is enabled. Full setup is in [https.md](https.md).
 
 > 💡 **Intuition:** A **TLS certificate** is a *tamper-proof ID card* issued by a
 > trusted authority. Let's Encrypt will only issue the card after proving you

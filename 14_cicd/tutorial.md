@@ -867,16 +867,35 @@ Certbot — full version, including auto-renewal and the Nginx 443 server block,
 ```bash
 # On the server:
 sudo apt install -y certbot
-sudo certbot certonly --standalone -d example.com -d www.example.com
+sudo certbot certonly --standalone -d example.com -d www.example.com \
+  --pre-hook "docker compose -f /opt/example-app/docker-compose.yml stop nginx" \
+  --post-hook "docker compose -f /opt/example-app/docker-compose.yml start nginx"
 # certbot writes certs to /etc/letsencrypt/live/example.com/
 ```
 
-After wiring the certs into the Nginx config (see [https.md](https.md)) and
-publishing port 443, verify the padlock:
+`--standalone` needs port 80 for itself, but the `nginx` container holds it, so
+the two hooks stop nginx for the challenge and start it again. Certbot remembers
+them, so the automatic renewal does the same.
+
+Now wire the certs into Nginx. Run `mkdir -p /opt/example-app/nginx`, save the
+TLS `default.conf` from [https.md](https.md) as `/opt/example-app/nginx/default.conf`,
+then give the `nginx` service port 443, the config file and the certificate
+folder in `docker-compose.yml`:
+
+```yaml
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+```
+
+Run `docker compose up -d` again, then verify the padlock:
 
 ```bash
-curl -I https://example.com/api/health
-# HTTP/2 200
+curl -i https://example.com/api/health
+# HTTP/1.1 200 OK
 ```
 
 > ⚠️ **Checkpoint:** Certbot failing with "challenge failed"? DNS must already
