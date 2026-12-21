@@ -132,6 +132,15 @@ _minted-*/
 missfont.log
 
 # -----------------------------------------------------------------------------
+#  Local files that should not ship
+# -----------------------------------------------------------------------------
+# Original high-res portrait. The slides use the resized copy at
+# course_slides/images/profile_portrait.jpg instead.
+*_Feed_Portrait_4x5_HighRes.jpg
+# Personal settings of the coding assistant
+.claude/settings.local.json
+
+# -----------------------------------------------------------------------------
 #  macOS
 # -----------------------------------------------------------------------------
 .DS_Store
